@@ -1,0 +1,99 @@
+/**
+ * Verifica se um número é primo
+ * @param {number} numero - O número a ser verificado
+ * @returns {boolean} true se é primo, false caso contrário
+ */
+function ehPrimo(numero) {
+  // Validação de entrada
+  if (!Number.isInteger(numero)) {
+    throw new Error("O número deve ser um inteiro positivo");
+  }
+  
+  // Números menores ou iguais a 1 não são primos
+  if (numero <= 1) return false;
+  
+  // 2 é o único número primo par
+  if (numero === 2) return true;
+  
+  // Números pares maiores que 2 não são primos
+  if (numero % 2 === 0) return false;
+  
+  // Verifica divisores ímpares até a raiz quadrada
+  const raizQuadrada = Math.sqrt(numero);
+  for (let divisor = 3; divisor <= raizQuadrada; divisor += 2) {
+    if (numero % divisor === 0) return false;
+  }
+  
+  // Se passou por todas as verificações, é primo
+  return true;
+}
+
+/**
+ * Gera um relatório automatizado sobre a função ehPrimo
+ * @returns {string} Texto descritivo da função
+ */
+function gerarRelatorio() {
+  const relatorio = `
+╔════════════════════════════════════════════════════════════════╗
+║         RELATÓRIO AUTOMÁTICO - FUNÇÃO: ehPrimo()              ║
+╚════════════════════════════════════════════════════════════════╝
+
+📋 DESCRIÇÃO:
+A função ehPrimo() é um algoritmo eficiente que verifica se um 
+número é primo. Um número primo é aquele divisível apenas por 1 
+e por ele mesmo.
+
+🎯 OBJETIVO:
+Determinar se um número inteiro é primo ou não, retornando um 
+valor booleano (true ou false).
+
+📥 PARÂMETRO DE ENTRADA:
+  • numero: número inteiro positivo a ser verificado
+
+📤 VALOR DE RETORNO:
+  • true: se o número é primo
+  • false: se o número NÃO é primo
+
+⚙️ LÓGICA DA FUNÇÃO:
+  Passo 1: Validar se é um inteiro válido
+  Passo 2: Rejeitar números ≤ 1 (não são primos)
+  Passo 3: Confirmar 2 como primo (único par primo)
+  Passo 4: Rejeitar pares > 2
+  Passo 5: Testar divisibilidade por ímpares até √numero
+  Passo 6: Retornar true se passou em todas as verificações
+
+⚡ OTIMIZAÇÕES:
+  • Para de testar na raiz quadrada do número
+  • Pula números pares (já descartados)
+  • Reduz complexidade de O(n) para O(√n)
+
+💾 COMPLEXIDADE:
+  • Tempo: O(√n)
+  • Espaço: O(1)
+
+📊 EXEMPLOS DE USO:
+`;
+
+  return relatorio;
+}
+
+// ===== TESTES =====
+function testar() {
+  console.log(gerarRelatorio());
+  
+  console.log("=== Testando Números Primos ===\n");
+  
+  const numeros = [1, 2, 3, 4, 5, 10, 17, 20, 29, 100];
+  
+  numeros.forEach(num => {
+    const resultado = ehPrimo(num) ? "✓ PRIMO" : "✗ NÃO PRIMO";
+    console.log(`${num.toString().padEnd(3)} → ${resultado}`);
+  });
+  
+  console.log("\n=== Testes com valores especiais ===");
+  console.log("0 →", ehPrimo(0) ? "PRIMO" : "NÃO PRIMO");
+  console.log("-5 →", ehPrimo(-5) ? "PRIMO" : "NÃO PRIMO");
+}
+
+// Executar testes
+testar();

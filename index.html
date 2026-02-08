@@ -6,8 +6,47 @@
 </head>
 <body>
 
-    <h1>Olá, mundo!</h1>
+    <h1>Verificador de Números Primos</h1>
     <p>Esse é meu primeiro site.</p>
+    
+    <script>
+        // Função que verifica se um número é primo
+        function ehPrimo(numero) {
+          // Verifica se o número é menor ou igual a 1
+          if (numero <= 1) {
+            return false;
+          }
+          
+          // Verifica se o número é 2 (único número primo par)
+          if (numero === 2) {
+            return true;
+          }
+          
+          // Verifica se o número é par
+          if (numero % 2 === 0) {
+            return false;
+          }
+          
+          // Verifica divisibilidade de 3 até a raiz quadrada do número
+          for (let i = 3; i <= Math.sqrt(numero); i += 2) {
+            if (numero % i === 0) {
+              return false;
+            }
+          }
+          
+          // Se passou por todas as verificações, é primo
+          return true;
+        }
+
+        // Exemplos de uso:
+        console.log("Verificando números primos:");
+        console.log("2 é primo?", ehPrimo(2));    // true
+        console.log("3 é primo?", ehPrimo(3));    // true
+        console.log("4 é primo?", ehPrimo(4));    // false
+        console.log("17 é primo?", ehPrimo(17));   // true
+        console.log("20 é primo?", ehPrimo(20));   // false
+        console.log("29 é primo?", ehPrimo(29));   // true
+    </script>
 
 </body>
 </html>
